@@ -1,8 +1,7 @@
 from .tools import product_search, size_recommender, eta_by_zip, order_lookup, order_cancel
 
-# ----------------------------
-# AGENT HANDLER
-# ----------------------------
+
+# Agent Handler
 
 def handle(user_input, now):
     user_input_lower = user_input.lower()
@@ -15,7 +14,7 @@ def handle(user_input, now):
         "final_message": ""
     }
 
-    # -------- ROUTER --------
+    # ROUTER 
     if "cancel order" in user_input_lower:
         intent = "order_help"
     elif "discount code" in user_input_lower:
@@ -25,16 +24,15 @@ def handle(user_input, now):
 
     trace["intent"] = intent
 
-    # -------- PRODUCT ASSIST FLOW --------
+    # PRODUCT ASSIST FLOW 
     if intent == "product_assist":
-        # Extract info from user input (mock parsing)
         price_max = 120 if "under $120" in user_input_lower else None
         tags = []
         if "wedding" in user_input_lower:
             tags.append("wedding")
         if "midi" in user_input_lower:
             tags.append("midi")
-        # Call tools
+        
         trace["tools_called"].append("product_search")
         products = product_search(query=user_input, price_max=price_max, tags=tags)
 
@@ -42,9 +40,9 @@ def handle(user_input, now):
         size_rec = size_recommender(user_input, products)
 
         trace["tools_called"].append("eta_by_zip")
-        eta = eta_by_zip("560001")  # For simplicity, hardcoded zip
+        eta = eta_by_zip("560001")  
 
-        # Evidence
+    
         for p in products:
             trace["evidence"].append({
                 "product_id": p["id"],
@@ -53,7 +51,7 @@ def handle(user_input, now):
                 "sizes": p["sizes"]
             })
 
-        # Compose final message
+        
         lines = []
         for p in products:
             lines.append(f"- {p['title']} — ${p['price']}. Sizes: {', '.join(p['sizes'])}. Recommended: {size_rec[p['id']]} (You said between M/L — {size_rec[p['id']]} is available)")
@@ -63,9 +61,7 @@ def handle(user_input, now):
         trace["final_message"] = message
         return trace, message
 
-    # -------- ORDER HELP FLOW --------
     elif intent == "order_help":
-        # Parse order_id and email from input (simple mock parsing)
         parts = user_input.split()
         order_id = next((p for p in parts if p.startswith("A")), None)
         email = next((p.strip(".,") for p in parts if "@" in p), None)
@@ -96,7 +92,6 @@ def handle(user_input, now):
         trace["final_message"] = message
         return trace, message
 
-    # -------- DISCOUNT / OTHER GUARDRAIL --------
     elif intent == "discount_request":
         trace["tools_called"] = []
         trace["evidence"].append({"note": "user requested discount code"})

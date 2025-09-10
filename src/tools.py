@@ -1,18 +1,14 @@
 import json
 from datetime import datetime, timedelta, timezone
 
-# Load product data
 with open("data/products.json") as f:
     PRODUCTS = json.load(f)
 
-# Load orders data
+
 with open("data/orders.json") as f:
     ORDERS = json.load(f)
 
-
-# ----------------------------
-# PRODUCT ASSIST TOOLS
-# ----------------------------
+# Product assist tools
 
 def product_search(query, price_max=None, tags=None):
     results = []
@@ -22,12 +18,10 @@ def product_search(query, price_max=None, tags=None):
         if price_max is not None and p["price"] > price_max:
             continue
         results.append(p)
-    # Return top 2 results
     return sorted(results, key=lambda x: x["price"])[:2]
 
 
 def size_recommender(user_input, products):
-    # Simple midpoint recommendation: choose M if available, else first size
     rec = {}
     for p in products:
         sizes = p["sizes"]
@@ -39,13 +33,10 @@ def size_recommender(user_input, products):
 
 
 def eta_by_zip(zip_code):
-    # Simple rule: all zips get 2-5 days
     return "2-5 business days via standard ground"
 
 
-# ----------------------------
-# ORDER HELP TOOLS
-# ----------------------------
+# Order help tools
 
 def order_lookup(order_id, email):
     for o in ORDERS:
