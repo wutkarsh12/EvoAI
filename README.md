@@ -40,19 +40,4 @@ flowchart LR
     PG --> RESP[Responder]
     RESP --> U2[Reply]
 
-## Graph / Execution Screenshots
-
-Here are the outputs from running all required tests, showing that the agent handles all cases correctly:
-
-### 1. Product Assist Test
-![Product Assist Test](screenshots/run_tests_output1.png)
-
-### 2. Order Help Allowed Test
-![Order Help Allowed Test](screenshots/run_tests_output2.png)
-
-### 3. Order Help Blocked Test
-![Order Help Blocked Test](screenshots/run_tests_output3.png)
-
-### 4. Guardrail - Discount Code Test
-![Guardrail - Discount Code Test](screenshots/run_tests_output4.png)
 
